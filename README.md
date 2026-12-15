@@ -4,6 +4,13 @@ Local 1v1 arena fighter. Two players, one keyboard, small destructible stages. F
 
 Side-view action in the spirit of Broforce: rifles, shotguns, grenades, screen shake, blood, and crates that do not survive a blast.
 
+## Highlights
+
+- **C++17, CMake, Raylib.** 3,294 lines across 20 source modules, with separate systems for input, combat, particles, camera, and audio.
+- **Fixed object pools.** 160 projectiles and 1,400 particles live in preallocated ring buffers (`ProjectilePool`, `ParticleSystem`), so combat never allocates mid-frame and holds 60 FPS when the screen is full of bullets, blood, and blasts.
+- **Data-driven content.** Each of the 3 fighters is a data definition (stats, weapon, special) in `CharacterData.h`, and the 3 destructible arenas are tile layouts. Adding a bro or a stage is mostly data, not new engine code.
+- **No asset pipeline needed.** All 12 sound effects are synthesized at startup in `AudioBank.cpp`, and the Release build is about 2.0 MB.
+
 ## Controls
 
 | | Player 1 | Player 2 |
@@ -57,7 +64,7 @@ sudo apt install build-essential cmake git \
   libgl1-mesa-dev libx11-dev libxrandr-dev libxi-dev \
   libxcursor-dev libxinerama-dev libasound2-dev
 
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ./build/BroDuel
 ```
@@ -67,7 +74,7 @@ cmake --build build -j
 ```bash
 xcode-select --install
 brew install cmake
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ./build/BroDuel
 ```
